@@ -184,8 +184,8 @@ test('onde o modelo tinha lacuna, entram dados reais da Observe+', async () => {
     assert.match(html, /mailto:contato@observemais\.com\.br/);
     assert.match(html, /https:\/\/www\.instagram\.com\/observall/);
     assert.match(html, /https:\/\/www\.youtube\.com\/@Observall/);
-    assert.match(html, /wa\.me\/5561993715292/);
-    assert.match(html, /class="whatsapp-float" href="https:\/\/wa\.me\/5561993715292/);
+    assert.match(html, /wa\.me\/556194032371/);
+    assert.match(html, /class="whatsapp-float" href="https:\/\/wa\.me\/556194032371/);
     assert.match(html, /data-video="yuGAr_NQis8"/);
     assert.match(html, /<a href="\/blog">/);
   }
@@ -893,11 +893,11 @@ test('o blog aparece no menu das landings e volta para elas', async () => {
   assert.match(indiceBlog, /<a href="\/diagnostico-gratuito">Diagnóstico gratuito<\/a>/);
 });
 
-test('todo WhatsApp das landings leva ao número oficial +55 61 99371-5292', async () => {
+test('todo WhatsApp das landings leva ao número oficial +55 61 9403-2371', async () => {
   for (const [i, html] of (await readLandings()).entries()) {
     const numeros = [...html.matchAll(/wa\.me\/(\d+)/g)].map((m) => m[1]);
     assert.ok(numeros.length >= 3, `${LANDINGS[i]}: esperava links de WhatsApp`);
-    for (const numero of numeros) assert.equal(numero, '5561993715292', `${LANDINGS[i]}: WhatsApp com outro número`);
+    for (const numero of numeros) assert.equal(numero, '556194032371', `${LANDINGS[i]}: WhatsApp com outro número`);
   }
 });
 

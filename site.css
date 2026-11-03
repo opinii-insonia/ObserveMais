@@ -1450,3 +1450,7 @@ body.is-locked { overflow: hidden; }
 .recebe-grid .recebe-rel > div { padding-bottom: 8px; }
 .recebe-grid .recebe-rel .rel { margin: 0; padding: 0 24px 26px; }
 .lp2-cadastro { scroll-margin-top: 70px; }
+
+/* Ícone do WhatsApp nos links de texto e botões. */
+.ico-wpp { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; margin-right: .4em; }
+.btn .ico-wpp { margin-right: 0; }
