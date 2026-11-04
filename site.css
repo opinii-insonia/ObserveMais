@@ -1380,17 +1380,17 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- O que você recebe ---------- */
 .lp2-recebe { background: var(--gray-100); }
-.recebe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.recebe-grid li { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-.recebe-grid img { width: 100%; height: 190px; object-fit: cover; }
-.recebe-grid div { padding: 22px 24px 26px; position: relative; }
+.recebe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.recebe-grid > li { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.recebe-grid li > img { width: 100%; height: 190px; object-fit: cover; }
+.recebe-grid li > div { padding: 22px 24px 26px; position: relative; }
 .recebe-num {
   position: absolute; top: -22px; left: 24px; width: 44px; height: 44px; border-radius: 50%;
   display: grid; place-items: center; background: var(--orange); color: #fff; font-weight: 800; font-size: 1.05rem;
   box-shadow: 0 6px 16px rgba(255, 106, 0, .35);
 }
-.recebe-grid h3 { margin: 14px 0 8px; font-size: 1.1rem; }
-.recebe-grid p { font-size: .92rem; color: var(--muted); line-height: 1.5; }
+.recebe-grid li > div > h3 { margin: 14px 0 8px; font-size: 1.1rem; }
+.recebe-grid li > div > p { font-size: .92rem; color: var(--muted); line-height: 1.5; }
 
 /* ---------- Relatório ---------- */
 .lp2-relatorio { background: var(--white); }
@@ -1411,7 +1411,7 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 1099px) {
   .lp2-dor__grid, .lp2-como__grid { grid-template-columns: 1fr; gap: 32px; }
   .recebe-grid { grid-template-columns: 1fr; }
-  .recebe-grid img { height: 220px; }
+  .recebe-grid li > img { height: 220px; }
 }
 
 @media (max-width: 767px) {
@@ -1436,9 +1436,9 @@ body.is-locked { overflow: hidden; }
   .lp2-dor__lista li { font-size: .92rem; padding: 13px 15px; gap: 11px; }
 
   .recebe-grid { gap: 28px; }
-  .recebe-grid img { height: 170px; }
-  .recebe-grid div { padding: 20px; }
-  .recebe-grid h3 { margin-top: 12px; font-size: 1.02rem; }
+  .recebe-grid li > img { height: 170px; }
+  .recebe-grid li > div { padding: 20px; }
+  .recebe-grid li > div > h3 { margin-top: 12px; font-size: 1.02rem; }
   .recebe-num { width: 38px; height: 38px; top: -19px; left: 20px; font-size: .95rem; }
 
   .lp2-passos li { gap: 13px; }
@@ -1483,3 +1483,7 @@ body.is-locked { overflow: hidden; }
 .chat-dica__x { background: none; border: 0; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
 .chat-dica__x:hover { background: var(--gray-100); }
 @media (max-width: 767px) { .chat-dica { right: 84px; bottom: 24px; max-width: 200px; } .lp:has(.lp-barra.is-on) .chat-dica { bottom: 92px; } }
+.recebe-grid .recebe-rel > div { padding-top: 30px; }
+.recebe-grid .recebe-rel .recebe-num { top: 22px; }
+.recebe-grid .recebe-rel > div h3 { margin-left: 56px; margin-top: 0; min-height: 44px; display: flex; align-items: center; }
+.recebe-grid .recebe-rel > div p { margin-top: 4px; }
