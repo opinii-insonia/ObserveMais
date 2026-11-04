@@ -58,10 +58,10 @@ dois aceitar para o lead não se perder.
 
 ### Formulário de contato (Kommo)
 
-Na home e em /restaurantes o contato é o formulário da Kommo (id `1734095`), no bloco
+Na home e em /restaurantes o contato é o formulário da Kommo (id `1735871`), no bloco
 `#contato`. Esses leads vão direto para o CRM e **não** passam pelo Zapier nem por
 `/api/lead-capture`. O script da Kommo insere o formulário logo antes da tag
-`amoforms_script_1734095`: o código precisa continuar dentro de `.kommo-form`.
+`amoforms_script_1735871`: o código precisa continuar dentro de `.kommo-form`.
 Campos, imagem e cores do formulário são configurados na própria Kommo.
 
 ### Diagnóstico gratuito (/diagnostico-gratuito)

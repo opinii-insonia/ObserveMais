@@ -229,8 +229,8 @@ test('home e restaurantes usam o formulário da Kommo, e todo CTA leva até ele'
     // insere o formulário logo antes da própria tag.
     const contato = html.match(/<section class="final-cta final-cta--form" id="contato"[\s\S]*?<\/section>/)?.[0];
     assert.ok(contato, 'faltou o bloco #contato');
-    assert.match(contato, /<div class="kommo-form" id="formulario">[\s\S]*a\[o\+r\]\(\{id:"1734095",hash:"04a0a9cda52e3f6789d1bad640123783",locale:"pt"\}\)[\s\S]*<script id="amoforms_script_1734095" async="async" charset="utf-8" src="https:\/\/forms\.kommo\.com\/forms\/assets\/js\/amoforms\.js\?1792506232"><\/script>\s*<div class="kommo-sucesso"/);
-    assert.equal([...html.matchAll(/<script id="amoforms_script_1734095"/g)].length, 1);
+    assert.match(contato, /<div class="kommo-form" id="formulario">[\s\S]*a\[o\+r\]\(\{id:"1735871",hash:"185e33265b8734137b2a985c677c4a0b",locale:"pt"\}\)[\s\S]*<script id="amoforms_script_1735871" async="async" charset="utf-8" src="https:\/\/forms\.kommo\.com\/forms\/assets\/js\/amoforms\.js\?1793794915"><\/script>\s*<div class="kommo-sucesso"/);
+    assert.equal([...html.matchAll(/<script id="amoforms_script_1735871"/g)].length, 1);
 
     // O modal antigo saiu: nenhum CTA pode abrir formulário que não existe.
     assert.doesNotMatch(html, /data-lead-flow|id="lead-flow"|lead-step/);

@@ -776,7 +776,7 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- WhatsApp flutuante ---------- */
 .whatsapp-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 58px; height: 58px; border-radius: 50%;
+  position: fixed; left: 20px; bottom: 20px; z-index: 90; width: 58px; height: 58px; border-radius: 50%;
   display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 12px 28px rgba(11, 21, 32, .28);
   transition: transform .2s var(--ease);
 }
@@ -877,7 +877,7 @@ body.is-locked { overflow: hidden; }
   .free-badge { font-size: .68rem; letter-spacing: .06em; padding: 7px 12px; }
   .header-whats span { display: none; }
   .dx-steps ol { grid-template-columns: 1fr; }
-  .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .whatsapp-float { left: 14px; bottom: 14px; width: 52px; height: 52px; }
 }
 
 /* =========================================================

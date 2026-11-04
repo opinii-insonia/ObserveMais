@@ -2987,7 +2987,7 @@ h3 {
 .whatsapp-float {
   position: fixed;
   z-index: 80;
-  right: 24px;
+  left: 24px;
   bottom: 24px;
   display: grid;
   width: 58px;
@@ -3411,7 +3411,7 @@ h3 {
   }
 
   .whatsapp-float {
-    right: 14px;
+    left: 14px;
     bottom: 14px;
   }
 }
