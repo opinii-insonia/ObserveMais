@@ -751,8 +751,8 @@ body.is-locked { overflow: hidden; }
 }
 /* O script da Kommo fixa 440px de largura em telas até 900px: o limite abaixo impede o estouro no celular. */
 .kommo-form iframe { max-width: 100% !important; }
-.kommo-form__loading { display: grid; place-items: center; min-height: 230px; font-size: .92rem; font-weight: 600; color: var(--muted); text-align: center; }
-.kommo-form:has(iframe) .kommo-form__loading { display: none; }
+/* O botão rosa nativo da Kommo fica escondido: o nosso botão o aciona. */
+#amoforms_action_btn { position: absolute !important; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; margin: 0 !important; }
 
 /* ---------- Campos (diagnóstico) ---------- */
 .field { display: block; margin-bottom: 14px; }
@@ -1454,3 +1454,32 @@ body.is-locked { overflow: hidden; }
 /* Ícone do WhatsApp nos links de texto e botões. */
 .ico-wpp { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; margin-right: .4em; }
 .btn .ico-wpp { margin-right: 0; }
+
+/* ---------- Formulário Kommo: cartão próprio que abre o formulário ---------- */
+.kf-ui { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 12px; gap: 16px; }
+.kf-selo { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); background: rgba(255, 106, 0, .1); padding: 7px 14px; border-radius: 999px; }
+.kf-ui h3 { font-size: clamp(1.4rem, 3.4vw, 1.8rem); color: var(--text); }
+.kf-lista { display: grid; gap: 10px; text-align: left; }
+.kf-lista li { display: flex; align-items: center; gap: 10px; font-size: .98rem; color: var(--text-2); font-weight: 500; }
+.kf-lista .ico { width: 20px; height: 20px; color: var(--orange); flex: none; }
+.kf-ui .btn { min-width: min(100%, 320px); margin-top: 4px; }
+.kf-aviso { font-size: .9rem; color: var(--muted); }
+.kf-aviso[hidden] { display: none; }
+.kf-aviso a { color: var(--orange); font-weight: 700; text-decoration: underline; }
+.kommo-form.is-enviado .kf-ui { display: none; }
+@media (max-width: 767px) { .kf-ui .btn { width: 100%; } }
+
+/* ---------- Chat Kommo: posição, rótulo e sobreposição com a barra fixa ---------- */
+.amo-button-holder { right: 16px !important; bottom: 16px !important; }
+.lp:has(.lp-barra.is-on) .amo-button-holder { bottom: 84px !important; }
+.chat-dica {
+  position: fixed; right: 88px; bottom: 28px; z-index: 300; display: flex; align-items: center; gap: 4px;
+  background: #fff; color: var(--text); border-radius: 14px 14px 4px 14px; box-shadow: var(--shadow-lg);
+  padding: 4px 4px 4px 14px; font-size: .88rem; font-weight: 600; max-width: 240px;
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s;
+}
+.chat-dica.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.chat-dica button:first-child { background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 8px 4px 8px 0; line-height: 1.3; }
+.chat-dica__x { background: none; border: 0; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+.chat-dica__x:hover { background: var(--gray-100); }
+@media (max-width: 767px) { .chat-dica { right: 84px; bottom: 24px; max-width: 200px; } .lp:has(.lp-barra.is-on) .chat-dica { bottom: 92px; } }
