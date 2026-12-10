@@ -243,6 +243,13 @@ test('home e restaurantes usam o formulário do diagnóstico, e todo CTA leva at
   assert.doesNotMatch(js, /leadFlow|mostrarEtapa|amoforms|data-kommo-abrir/);
 });
 
+test('nenhuma página carrega a Kommo (formulário ou chat)', async () => {
+  const arquivos = ['index.html', 'restaurantes/index.html', 'diagnostico-gratuito/index.html', 'blog/index.html', 'scripts/blog-render.mjs', 'site.js', 'site.css', 'styles.css'];
+  for (const arquivo of arquivos) {
+    assert.doesNotMatch(await read(arquivo), /kommo|amoforms|crmPlugin|crm_plugin|amobutton|amo-button|chat-dica/i, `${arquivo} ainda carrega a Kommo`);
+  }
+});
+
 test('o lead segue para a planilha sem credencial no navegador', async () => {
   const [api, appsScript, js] = await Promise.all([
     read('api/lead-capture.js'),

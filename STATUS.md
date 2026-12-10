@@ -13,7 +13,8 @@
 - [x] Contato da home e de /restaurantes passa a ser o formulário Kommo (id 1735871) no bloco #contato; o modal próprio saiu.
 - [x] /diagnostico-gratuito enxuto para tráfego de anúncio: formulário único na primeira dobra, sem menu.
 - [x] ~~Na Kommo: ajustar campos do formulário~~ — obsoleto: em 2026-12-09 o formulário Kommo saiu da home e de /restaurantes (sem acesso à conta Kommo).
-- [x] 2026-12-09: home e /restaurantes usam o mesmo formulário do diagnóstico (mesmo `site.js`): grava em `/api/lead-capture` e manda ao Catch Hook do Zapier `46jihq9`. `tipo` continua `diagnostico-gratuito`; `origem` diz a página (`formulario-home`, `formulario-restaurantes`). O chat Kommo no canto continua.
+- [x] 2026-12-09: home e /restaurantes usam o mesmo formulário do diagnóstico (mesmo `site.js`): grava em `/api/lead-capture` e manda ao Catch Hook do Zapier `46jihq9`. `tipo` continua `diagnostico-gratuito`; `origem` diz a página (`formulario-home`, `formulario-restaurantes`).
+- [x] 2026-12-09: chat Kommo removido de todas as páginas (home, /restaurantes, diagnóstico, blog e artigos). O botão de WhatsApp voltou ao canto direito. Nenhuma página carrega mais a Kommo.
 - [ ] Zapier: pôr um passo de Filter antes do Telegram (só seguir se `email` existir). A URL do Catch Hook é pública no `site.js` e chamadas sem dados geram notificações vazias.
 - [x] Rodada 3: WhatsApp único (+55 61 9403-2371) com a mensagem "Vim através do site da Observe+."; confirmação "Dentro de minutos, um especialista entrará em contato com você" na Kommo e no diagnóstico; logo da Mercado Malunga no mural de clientes.
 - [x] Diagnóstico: corte passou para 2 unidades, cadastro exige e-mail corporativo e o critério saiu de toda a parte visível — a decisão vive só na API e o navegador apenas exibe o painel que ela indicar.

@@ -1,5 +1,5 @@
 /* Observe+ — interações das landing pages (home, /restaurantes e /diagnostico-gratuito).
-   O contato da home e de /restaurantes é o formulário da Kommo, carregado pelo próprio script dela. */
+   As três usam o mesmo formulário de contato (#diagnostico-form). */
 (function () {
   'use strict';
 
@@ -231,35 +231,6 @@
     if (e.key !== 'Escape') return;
     if (videoModal && !videoModal.hidden) { fecharVideo(); return; }
     if (document.body.classList.contains('nav-open')) { setMenu(false); toggle?.focus(); }
-  });
-
-  // =========================================================
-  // Chat Kommo: rótulo que explica para que serve
-  // =========================================================
-  const dicaChat = document.createElement('div');
-  dicaChat.className = 'chat-dica';
-  dicaChat.innerHTML = '<button type="button">Dúvidas? Fale com a gente por aqui</button><button type="button" class="chat-dica__x" aria-label="Fechar">×</button>';
-  document.body.appendChild(dicaChat);
-  const [dicaAbrir, dicaFechar] = dicaChat.querySelectorAll('button');
-  let dicaDispensada = false;
-  try { dicaDispensada = sessionStorage.getItem('chat-dica') === '1'; } catch (erro) { /* sem storage */ }
-  const esconderDica = () => {
-    dicaChat.classList.remove('is-on');
-    try { sessionStorage.setItem('chat-dica', '1'); } catch (erro) { /* sem storage */ }
-  };
-  dicaFechar.addEventListener('click', esconderDica);
-  dicaAbrir.addEventListener('click', () => {
-    esconderDica();
-    const balao = document.querySelector('#amobutton');
-    if (balao) balao.click();
-  });
-  if (!dicaDispensada) {
-    setTimeout(() => {
-      if (document.querySelector('#amobutton')) dicaChat.classList.add('is-on');
-    }, 6000);
-  }
-  document.addEventListener('click', (evento) => {
-    if (evento.target.closest && evento.target.closest('#amobutton')) esconderDica();
   });
 
   // =========================================================

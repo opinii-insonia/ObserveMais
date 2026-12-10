@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-09 — Chat Kommo removido
+
+- Saiu o chat Kommo (widget 1084296) da home, /restaurantes, /diagnostico-gratuito, /blog e das páginas de artigo (`scripts/blog-render.mjs`), junto com o rótulo "Dúvidas?" do `site.js` e o CSS dele. O botão flutuante de WhatsApp voltou para a direita (`site.css` e `styles.css`).
+- Novo teste garante que nenhuma página carrega a Kommo. `npm.cmd run check` verde (45 testes); smoke em 390, 768 e 1440 px nas quatro páginas: nenhuma requisição à Kommo, sem erro de JS, sem overflow.
+
 ## 2026-12-09 — Contato sai da Kommo e usa o formulário do diagnóstico
 
 - Notificações vazias no Telegram vinham do Catch Hook do Zapier. O código do site só envia depois da validação e sempre com nome, e-mail e WhatsApp; um teste do diagnóstico chegou completo. As vazias vêm de chamadas diretas à URL pública do hook (fora do formulário).

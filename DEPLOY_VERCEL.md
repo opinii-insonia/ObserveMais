@@ -63,7 +63,7 @@ tratado em `site.js`): mesmos campos, mesma validação e o mesmo envio para
 `/api/lead-capture` e para o Catch Hook do Zapier. `tipo` continua
 `diagnostico-gratuito`, para o Zap tratar igual; o campo `origem` diz a página
 (`formulario-home`, `formulario-restaurantes` ou `formulario-diagnostico-gratuito`).
-O formulário da Kommo (id `1735871`) saiu em 2026-12-09; o chat Kommo continua.
+O formulário da Kommo (id `1735871`) e o chat Kommo saíram em 2026-12-09: o site não carrega mais nada da Kommo.
 
 ### Diagnóstico gratuito (/diagnostico-gratuito)
 

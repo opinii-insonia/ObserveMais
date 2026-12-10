@@ -715,7 +715,7 @@ h3 { font-size: 1.05rem; line-height: 1.3; font-weight: 700; letter-spacing: -.0
 
 /* =========================================================
    EXTENSÕES OBSERVE+ — dados reais e páginas além do modelo
-   (logos, depoimentos, formulário Kommo, vídeo, WhatsApp e
+   (logos, depoimentos, formulário de contato, vídeo, WhatsApp e
    diagnóstico gratuito)
    ========================================================= */
 
@@ -740,8 +740,7 @@ body.is-locked { overflow: hidden; }
 .case blockquote footer { display: block; margin-top: 16px; font-size: .88rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .cases--single .case { max-width: 1000px; margin: 0 auto; }
 
-/* ---------- Contato com formulário Kommo ---------- */
-/* Texto em cima e formulário embaixo: o formulário da Kommo foi desenhado para até 775px de largura. */
+/* ---------- Contato: texto em cima e formulário embaixo ---------- */
 .final-form-grid { display: flex; flex-direction: column; align-items: center; gap: 40px; }
 .final-form-grid > div:first-child { max-width: 760px; display: flex; flex-direction: column; align-items: center; }
 .final-form-grid .final-link { margin-top: 0; }
@@ -768,7 +767,7 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- WhatsApp flutuante ---------- */
 .whatsapp-float {
-  position: fixed; left: 20px; bottom: 20px; z-index: 90; width: 58px; height: 58px; border-radius: 50%;
+  position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 58px; height: 58px; border-radius: 50%;
   display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 12px 28px rgba(11, 21, 32, .28);
   transition: transform .2s var(--ease);
 }
@@ -868,7 +867,7 @@ body.is-locked { overflow: hidden; }
   .free-badge { font-size: .68rem; letter-spacing: .06em; padding: 7px 12px; }
   .header-whats span { display: none; }
   .dx-steps ol { grid-template-columns: 1fr; }
-  .whatsapp-float { left: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
 }
 
 /* =========================================================
@@ -1445,20 +1444,6 @@ body.is-locked { overflow: hidden; }
 .form-card h3 { font-size: 1.35rem; color: var(--text); margin-bottom: 6px; }
 .form-result h3 { font-size: 1.5rem; color: var(--text); margin: 16px 0 10px; }
 
-/* ---------- Chat Kommo: posição, rótulo e sobreposição com a barra fixa ---------- */
-.amo-button-holder { right: 16px !important; bottom: 16px !important; }
-.lp:has(.lp-barra.is-on) .amo-button-holder { bottom: 84px !important; }
-.chat-dica {
-  position: fixed; right: 88px; bottom: 28px; z-index: 300; display: flex; align-items: center; gap: 4px;
-  background: #fff; color: var(--text); border-radius: 14px 14px 4px 14px; box-shadow: var(--shadow-lg);
-  padding: 4px 4px 4px 14px; font-size: .88rem; font-weight: 600; max-width: 240px;
-  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s;
-}
-.chat-dica.is-on { opacity: 1; transform: none; pointer-events: auto; }
-.chat-dica button:first-child { background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 8px 4px 8px 0; line-height: 1.3; }
-.chat-dica__x { background: none; border: 0; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
-.chat-dica__x:hover { background: var(--gray-100); }
-@media (max-width: 767px) { .chat-dica { right: 84px; bottom: 24px; max-width: 200px; } .lp:has(.lp-barra.is-on) .chat-dica { bottom: 92px; } }
 .recebe-grid .recebe-rel > div { padding-top: 30px; }
 .recebe-grid .recebe-rel .recebe-num { top: 22px; }
 .recebe-grid .recebe-rel > div h3 { margin-left: 56px; margin-top: 0; min-height: 44px; display: flex; align-items: center; }
