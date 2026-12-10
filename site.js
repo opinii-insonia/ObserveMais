@@ -234,53 +234,6 @@
   });
 
   // =========================================================
-  // Formulário Kommo: confirmação depois do envio
-  // =========================================================
-
-  // O formulário roda num iframe de forms.kommo.com e avisa a página com
-  // {"func":"amoformsSuccessSubmit"} quando o lead foi aceito.
-  const kommoBox = document.querySelector('.kommo-form');
-  const kommoSucesso = document.querySelector('#kommo-sucesso');
-  if (kommoBox && kommoSucesso) {
-    window.addEventListener('message', (evento) => {
-      if (evento.origin !== 'https://forms.kommo.com') return;
-      let dados;
-      try { dados = typeof evento.data === 'string' ? JSON.parse(evento.data) : evento.data; } catch (erro) { return; }
-      if (!dados || dados.func !== 'amoformsSuccessSubmit') return;
-      kommoBox.classList.add('is-enviado');
-      kommoSucesso.hidden = false;
-      kommoSucesso.focus();
-    });
-  }
-
-  // Nosso botão aciona o botão nativo da Kommo (escondido) e espera o script dela
-  // carregar; se demorar, oferece o WhatsApp em vez de ficar parado.
-  const kommoAbrir = document.querySelector('[data-kommo-abrir]');
-  const kommoAviso = document.querySelector('[data-kommo-aviso]');
-  if (kommoAbrir) {
-    const zap = 'https://wa.me/556194032371?text=Vim%20atrav%C3%A9s%20do%20site%20da%20Observe%2B.';
-    kommoAbrir.addEventListener('click', () => {
-      const nativo = document.querySelector('#amoforms_action_btn');
-      if (nativo) { nativo.click(); return; }
-      kommoAviso.hidden = false;
-      kommoAviso.textContent = 'Abrindo o formulário…';
-      let tentativas = 0;
-      const espera = setInterval(() => {
-        const pronto = document.querySelector('#amoforms_action_btn');
-        tentativas += 1;
-        if (pronto) {
-          clearInterval(espera);
-          kommoAviso.hidden = true;
-          pronto.click();
-        } else if (tentativas > 24) {
-          clearInterval(espera);
-          kommoAviso.innerHTML = 'Não conseguimos abrir o formulário. <a href="' + zap + '" target="_blank" rel="noopener noreferrer">Chame no WhatsApp</a>.';
-        }
-      }, 250);
-    });
-  }
-
-  // =========================================================
   // Chat Kommo: rótulo que explica para que serve
   // =========================================================
   const dicaChat = document.createElement('div');
@@ -371,6 +324,7 @@
   if (dxForm) {
     const erro = dxForm.querySelector('#diagnostico-erro');
     const enviar = dxForm.querySelector('[data-dx-submit]');
+    const rotuloEnviar = enviar.firstChild.textContent;
     const cidadeCampo = dxForm.querySelector('[data-cidade]');
     const f = dxForm.elements;
 
@@ -434,7 +388,8 @@
         source: 'observe-mais-diagnostico-gratuito',
         tipo: 'diagnostico-gratuito',
         createdAt: new Date().toISOString(),
-        origem: 'formulario-diagnostico-gratuito',
+        // Home e /restaurantes usam este mesmo formulário; data-origem diz de onde veio.
+        origem: dxForm.dataset.origem || 'formulario-diagnostico-gratuito',
         pagina: window.location.pathname + window.location.search,
         // Primeiro nível para o Zapier mapear direto.
         ...lead,
@@ -450,7 +405,7 @@
       enviar.firstChild.textContent = 'Enviando… ';
       const envio = await enviarLead(payload);
       enviar.disabled = false;
-      enviar.firstChild.textContent = 'Quero meu diagnóstico ';
+      enviar.firstChild.textContent = rotuloEnviar;
 
       if (!envio.ok) {
         const pessoal = envio.erro === 'email_nao_corporativo';

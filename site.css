@@ -536,7 +536,8 @@ h3 { font-size: 1.05rem; line-height: 1.3; font-weight: 700; letter-spacing: -.0
 }
 .final-inner { max-width: 820px; display: flex; flex-direction: column; align-items: center; }
 .final-cta h2 { color: #fff; font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 18px; }
-.final-cta p { color: #D3DAE2; font-size: 1.08rem; max-width: 620px; margin-bottom: 36px; }
+/* Só o texto da chamada: os parágrafos do formulário branco têm estilo próprio. */
+.final-cta p:not(.form-card p) { color: #D3DAE2; font-size: 1.08rem; max-width: 620px; margin-bottom: 36px; }
 .final-link { margin-top: 20px; color: #E3E8EE; font-weight: 600; font-size: .95rem; border-bottom: 1px solid rgba(255, 255, 255, .35); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .final-link:hover { color: var(--orange); border-color: var(--orange); }
 
@@ -744,15 +745,6 @@ body.is-locked { overflow: hidden; }
 .final-form-grid { display: flex; flex-direction: column; align-items: center; gap: 40px; }
 .final-form-grid > div:first-child { max-width: 760px; display: flex; flex-direction: column; align-items: center; }
 .final-form-grid .final-link { margin-top: 0; }
-.final-form-grid .kommo-form { width: 100%; max-width: 840px; }
-.kommo-form {
-  position: relative; background: #fff; color: var(--text-2); border-radius: 20px;
-  box-shadow: var(--shadow-lg); padding: 24px; min-height: 280px;
-}
-/* O script da Kommo fixa 440px de largura em telas até 900px: o limite abaixo impede o estouro no celular. */
-.kommo-form iframe { max-width: 100% !important; }
-/* O botão rosa nativo da Kommo fica escondido: o nosso botão o aciona. */
-#amoforms_action_btn { position: absolute !important; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; margin: 0 !important; }
 
 /* ---------- Campos (diagnóstico) ---------- */
 .field { display: block; margin-bottom: 14px; }
@@ -869,7 +861,6 @@ body.is-locked { overflow: hidden; }
   .deliver-card { padding: 24px 20px; }
   .case-media--logo { min-height: 180px; }
   .case-media--logo img { max-height: 140px; }
-  .kommo-form { padding: 16px 12px; }
   .dx-hero { padding: 36px 0 56px; }
   .dx-hero .deco-ring { display: none; }
   .form-card { padding: 22px 18px; }
@@ -896,12 +887,6 @@ body.is-locked { overflow: hidden; }
 }
 @media (max-width: 767px) { .site-header .brand-logo { width: 156px; } }
 
-/* Confirmação depois do envio pelo formulário Kommo */
-.kommo-sucesso { text-align: center; padding: 32px 16px; }
-.kommo-sucesso[hidden] { display: none; }
-.kommo-sucesso h3 { font-size: 1.5rem; margin: 16px 0 10px; }
-.kommo-sucesso p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
-.kommo-form.is-enviado iframe, .kommo-form.is-enviado .kommo-form__loading { display: none !important; }
 
 /* =========================================================
    LANDING DE CONVERSÃO — /diagnostico-gratuito
@@ -1455,19 +1440,10 @@ body.is-locked { overflow: hidden; }
 .ico-wpp { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; margin-right: .4em; }
 .btn .ico-wpp { margin-right: 0; }
 
-/* ---------- Formulário Kommo: cartão próprio que abre o formulário ---------- */
-.kf-ui { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 12px; gap: 16px; }
-.kf-selo { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); background: rgba(255, 106, 0, .1); padding: 7px 14px; border-radius: 999px; }
-.kf-ui h3 { font-size: clamp(1.4rem, 3.4vw, 1.8rem); color: var(--text); }
-.kf-lista { display: grid; gap: 10px; text-align: left; }
-.kf-lista li { display: flex; align-items: center; gap: 10px; font-size: .98rem; color: var(--text-2); font-weight: 500; }
-.kf-lista .ico { width: 20px; height: 20px; color: var(--orange); flex: none; }
-.kf-ui .btn { min-width: min(100%, 320px); margin-top: 4px; }
-.kf-aviso { font-size: .9rem; color: var(--muted); }
-.kf-aviso[hidden] { display: none; }
-.kf-aviso a { color: var(--orange); font-weight: 700; text-decoration: underline; }
-.kommo-form.is-enviado .kf-ui { display: none; }
-@media (max-width: 767px) { .kf-ui .btn { width: 100%; } }
+/* ---------- Formulário do contato (home e /restaurantes): o mesmo do diagnóstico ---------- */
+.final-form-grid .form-card { width: 100%; max-width: 620px; text-align: left; }
+.form-card h3 { font-size: 1.35rem; color: var(--text); margin-bottom: 6px; }
+.form-result h3 { font-size: 1.5rem; color: var(--text); margin: 16px 0 10px; }
 
 /* ---------- Chat Kommo: posição, rótulo e sobreposição com a barra fixa ---------- */
 .amo-button-holder { right: 16px !important; bottom: 16px !important; }

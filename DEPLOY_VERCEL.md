@@ -56,13 +56,14 @@ dois aceitar para o lead não se perder.
    - `SHEETS_WEBHOOK_SECRET` — o mesmo segredo definido no script.
 3. Redeploy para as variáveis valerem.
 
-### Formulário de contato (Kommo)
+### Formulário de contato (home e /restaurantes)
 
-Na home e em /restaurantes o contato é o formulário da Kommo (id `1735871`), no bloco
-`#contato`. Esses leads vão direto para o CRM e **não** passam pelo Zapier nem por
-`/api/lead-capture`. O script da Kommo insere o formulário logo antes da tag
-`amoforms_script_1735871`: o código precisa continuar dentro de `.kommo-form`.
-Campos, imagem e cores do formulário são configurados na própria Kommo.
+O bloco `#contato` usa o mesmo formulário do diagnóstico gratuito (`#diagnostico-form`,
+tratado em `site.js`): mesmos campos, mesma validação e o mesmo envio para
+`/api/lead-capture` e para o Catch Hook do Zapier. `tipo` continua
+`diagnostico-gratuito`, para o Zap tratar igual; o campo `origem` diz a página
+(`formulario-home`, `formulario-restaurantes` ou `formulario-diagnostico-gratuito`).
+O formulário da Kommo (id `1735871`) saiu em 2026-12-09; o chat Kommo continua.
 
 ### Diagnóstico gratuito (/diagnostico-gratuito)
 

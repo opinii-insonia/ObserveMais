@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-09 — Contato sai da Kommo e usa o formulário do diagnóstico
+
+- Notificações vazias no Telegram vinham do Catch Hook do Zapier. O código do site só envia depois da validação e sempre com nome, e-mail e WhatsApp; um teste do diagnóstico chegou completo. As vazias vêm de chamadas diretas à URL pública do hook (fora do formulário).
+- Home e /restaurantes trocaram o formulário Kommo 1735871 pelo formulário do diagnóstico: mesmos campos, mesma validação, mesmo envio (`/api/lead-capture` + Zapier). `data-origem` identifica a página; o rótulo do botão volta ao texto da própria página após o envio.
+- Removidos o código e o CSS do formulário Kommo. O chat Kommo foi mantido.
+- `npm.cmd run check` verde (44 testes). Smoke em 390, 768 e 1440 px nas duas páginas: sem overflow, sem erro de JS; envio exercitado com o Zapier interceptado (nenhum lead de teste saiu).
+
 ## 2026-07-17 — Score único a partir de três visões
 
 - Reposicionada a landing para que Auditor Profissional, Cliente Real e Operação Interna formem um único Score da Loja.

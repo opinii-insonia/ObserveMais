@@ -216,29 +216,31 @@ test('nada de exemplo fictício: só entra o que é real', async () => {
   }
 });
 
-test('home e restaurantes usam o formulário da Kommo, e todo CTA leva até ele', async () => {
-  const [index, resto, js, css] = await Promise.all([
+test('home e restaurantes usam o formulário do diagnóstico, e todo CTA leva até ele', async () => {
+  const [index, resto, diag, js] = await Promise.all([
     read('index.html'),
     read('restaurantes/index.html'),
+    read('diagnostico-gratuito/index.html'),
     read('site.js'),
-    read('site.css'),
   ]);
 
-  for (const html of [index, resto]) {
-    // Código da Kommo exatamente uma vez, dentro do bloco #contato: o script
-    // insere o formulário logo antes da própria tag.
+  // Os mesmos campos do diagnóstico, na mesma ordem: o envio é o mesmo código.
+  const campos = (html) => [...html.match(/<form id="diagnostico-form"[\s\S]*?<\/form>/)[0].matchAll(/name="([a-z]+)"/g)].map((m) => m[1]);
+
+  for (const [html, origem] of [[index, 'formulario-home'], [resto, 'formulario-restaurantes']]) {
     const contato = html.match(/<section class="final-cta final-cta--form" id="contato"[\s\S]*?<\/section>/)?.[0];
     assert.ok(contato, 'faltou o bloco #contato');
-    assert.match(contato, /<div class="kommo-form" id="formulario">[\s\S]*a\[o\+r\]\(\{id:"1735871",hash:"185e33265b8734137b2a985c677c4a0b",locale:"pt"\}\)[\s\S]*<script id="amoforms_script_1735871" async="async" charset="utf-8" src="https:\/\/forms\.kommo\.com\/forms\/assets\/js\/amoforms\.js\?1793794915"><\/script>\s*<div class="kommo-sucesso"/);
-    assert.equal([...html.matchAll(/<script id="amoforms_script_1735871"/g)].length, 1);
+    assert.match(contato, new RegExp(`<form id="diagnostico-form" data-origem="${origem}"`));
+    assert.deepEqual(campos(contato), campos(diag));
 
-    // O modal antigo saiu: nenhum CTA pode abrir formulário que não existe.
+    // O formulário da Kommo saiu: os leads vão para o site e para o Zapier.
+    assert.doesNotMatch(html, /amoforms|forms\.kommo\.com|kommo-form|data-kommo/);
     assert.doesNotMatch(html, /data-lead-flow|id="lead-flow"|lead-step/);
     assert.ok([...html.matchAll(/href="#contato"/g)].length >= 5, 'os CTAs precisam levar ao formulário');
   }
 
-  assert.doesNotMatch(js, /leadFlow|mostrarEtapa/);
-  assert.match(css, /\.kommo-form iframe \{ max-width: 100% !important; \}/, 'a Kommo fixa 440px no celular');
+  assert.match(js, /origem: dxForm\.dataset\.origem \|\| 'formulario-diagnostico-gratuito'/);
+  assert.doesNotMatch(js, /leadFlow|mostrarEtapa|amoforms|data-kommo-abrir/);
 });
 
 test('o lead segue para a planilha sem credencial no navegador', async () => {
@@ -274,7 +276,7 @@ test('o diagnóstico manda os campos no primeiro nível, prontos para a planilha
   const js = await read('site.js');
   const payloads = [...js.matchAll(/const payload = \{[\s\S]*?\n\s*\};/g)].map((m) => m[0]);
 
-  assert.equal(payloads.length, 1, 'só o diagnóstico envia pelo site; o contato é da Kommo');
+  assert.equal(payloads.length, 1, 'um só envio serve ao diagnóstico, à home e a /restaurantes');
   const [payload] = payloads;
   for (const campo of ['source', 'tipo', 'origem', 'createdAt', 'segmento', 'localizacao', 'cidade', 'unidades']) {
     assert.match(payload, new RegExp(`^\\s+${campo}[:,]`, 'm'), `${campo} fora do primeiro nível`);
@@ -916,20 +918,15 @@ test('todo formulário confirma que um especialista entra em contato em minutos'
   const js = await read('site.js');
   const frase = /Dentro de minutos, um especialista entrará em contato com você/;
 
-  // Kommo: o aviso de envio vem do iframe de forms.kommo.com.
-  for (const html of [index, resto]) {
-    const caixa = html.match(/<div class="kommo-form" id="formulario">[\s\S]*?<\/section>/)?.[0];
-    assert.match(caixa, /id="kommo-sucesso"[^>]*hidden/);
-    assert.match(caixa, frase);
+  // As duas respostas trazem a mesma promessa, nas três páginas.
+  for (const html of [index, resto, diag]) {
+    for (const id of ['diagnostico-aprovado', 'diagnostico-cadastrado']) {
+      const bloco = html.match(new RegExp(`id="${id}"[\\s\\S]*?</div>`))[0];
+      assert.match(bloco, frase, `${id} sem o aviso de contato`);
+    }
   }
-  assert.match(js, /evento\.origin !== 'https:\/\/forms\.kommo\.com'/);
-  assert.match(js, /dados\.func !== 'amoformsSuccessSubmit'/);
-
-  // Diagnóstico: as duas respostas trazem a mesma promessa.
-  for (const id of ['diagnostico-aprovado', 'diagnostico-cadastrado']) {
-    const bloco = diag.match(new RegExp(`id="${id}"[\\s\\S]*?</div>`))[0];
-    assert.match(bloco, frase, `${id} sem o aviso de contato`);
-  }
+  // O botão volta ao rótulo da própria página depois do envio.
+  assert.match(js, /enviar\.firstChild\.textContent = rotuloEnviar;/);
 });
 
 test('o critério do diagnóstico não aparece para quem preenche o formulário', async () => {
